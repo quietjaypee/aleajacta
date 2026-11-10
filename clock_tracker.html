@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="layout_base.css">
     <link rel="stylesheet" href="clock.css">
-    <script src="clock_v2.js"></script>
+    <script defer src="clock_v2.js"></script>
   </head>
-  <body>
+  <body onload="showClock(clocks[0])">
     <header>
       <h1>Alea Jacta : Clock Tracker</h1>
       <p>Un outil pour générer et suivre les clocks (inspirés du système BiTD)</p>
@@ -18,12 +18,7 @@
       <a href="dice_roller.html">Dés</a>
     </nav>
     <main>
-      <div class="clock">
-        <input type="text" value="Titre">
-        <button class="minusButton">-</button>
-        <button class="plusButton">+</button>
-        <progress value="2" max="4"></progress>
-      </div>  
+      <div id="clock-grid"></div>
       <template>  
         <div class="clock">
           <input type="text" value="Titre">

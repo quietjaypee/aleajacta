@@ -1,26 +1,31 @@
 // Deuxième version de l'horloge. Utiliser le concept d'objet pour représenter les clocks.
 
 const clocks = [
-	{title: "Les enquêteurs sont en danger !", progress: 3, segments: 6},
-	{title: "Prout", progress: 2, segments: 4},
+	{title: "Titre", progress: 0, segments: 4},
 ]
+
+const grid = document.getElementById("clock-grid")
 
 function showClock(clock) {
 	const clk = document.createElement("div")
 	clk.setAttribute("class", "clock")
 	const txt = document.createElement("input")
 	txt.setAttribute("type", "text")
+	txt.setAttribute("value", clock.title)
 	clk.append(txt)
 	const mb = document.createElement("button")
 	mb.setAttribute("class", "minusButton")
+	mb.innerHTML = "-"
 	clk.append(mb)
 	const pb = document.createElement("button")
 	pb.setAttribute("class", "plusButton")
+	pb.innerHTML = "+"
 	clk.append(pb)
 	const pr = document.createElement("progress")
 	pr.setAttribute("value", clock.progress)
 	pr.setAttribute("max", clock.segments)
-	return clk
+	clk.append(pr)
+	grid.append(clk)
 }
 
 function progIncrease(clock) {
