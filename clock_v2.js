@@ -6,7 +6,7 @@ const clocks = [
 
 const grid = document.getElementById("clock-grid")
 
-function showClock(clock) {
+function createClock(clock) {
 	const clk = document.createElement("div")
 	clk.setAttribute("class", "clock")
 	const txt = document.createElement("input")
@@ -25,6 +25,14 @@ function showClock(clock) {
 	pr.setAttribute("value", clock.progress)
 	pr.setAttribute("max", clock.segments)
 	clk.append(pr)
+	mb.addEventListener("click", () => {
+		progDecrease(clock);
+		clockUpdate(pr, clock)
+	});
+	pb.addEventListener("click", () => {
+		progIncrease(clock);
+		clockUpdate(pr, clock)
+	});
 	grid.append(clk)
 }
 
@@ -34,5 +42,9 @@ function progIncrease(clock) {
 
 function progDecrease(clock) {
 	if (clock.progress != 0) clock.progress--
+}
+
+function clockUpdate(prg, clk) {
+	prg.value = clk.progress	
 }
 
