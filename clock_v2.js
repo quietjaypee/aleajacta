@@ -44,7 +44,7 @@ function progDecrease(clock) {
 	if (clock.progress != 0) clock.progress--
 }
 
-function clockUpdate(prg, clk) {
-	prg.value = clk.progress	
+function clockUpdate(prg, clock) {
+	prg.value = clock.progress	
 }
 
